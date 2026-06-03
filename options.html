@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YOYO 设置</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="panel">
+        <img class="logo" src="icons/icon128.png" alt="YOYO logo" />
+        <p class="eyebrow">YOYO Settings</p>
+        <h1>首次初始化</h1>
+        <p class="intro">
+          YOYO 会在你选中网页英文内容时，直接显示中文翻译，并支持英语原文播报。
+        </p>
+
+        <form id="settings-form" class="form">
+          <div class="form-group">
+            <h2>翻译接口</h2>
+          </div>
+
+          <label class="field">
+            <span>OPENAI_API_KEY</span>
+            <input id="api-key" name="apiKey" type="password" autocomplete="off" required />
+          </label>
+
+          <label class="field">
+            <span>OPENAI_BASE_URL</span>
+            <input
+              id="base-url"
+              name="baseUrl"
+              type="url"
+              placeholder="https://api.openai.com/v1"
+              autocomplete="off"
+              required
+            />
+          </label>
+
+          <label class="field">
+            <span>OPENAI_MODEL</span>
+            <input
+              id="model"
+              name="model"
+              type="text"
+              placeholder="gpt-4.1-mini"
+              autocomplete="off"
+              required
+            />
+          </label>
+
+          <div class="form-group">
+            <h2>英语 TTS</h2>
+          </div>
+
+          <label class="field">
+            <span>TTS_PROVIDER</span>
+            <select id="tts-provider" name="ttsProvider">
+              <option value="piper">Piper local HTTP</option>
+              <option value="browser">Browser TTS</option>
+              <option value="off">Disabled</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>YOYO_PIPER_ENDPOINT</span>
+            <input
+              id="piper-endpoint"
+              name="piperEndpoint"
+              type="url"
+              placeholder="http://127.0.0.1:5000"
+              autocomplete="off"
+            />
+          </label>
+
+          <label class="field">
+            <span>YOYO_PIPER_VOICE</span>
+            <input
+              id="piper-voice"
+              name="piperVoice"
+              type="text"
+              placeholder="留空使用 Piper server 默认 voice"
+              autocomplete="off"
+            />
+          </label>
+
+          <label class="field">
+            <span>YOYO_PIPER_LENGTH_SCALE</span>
+            <input
+              id="piper-length-scale"
+              name="piperLengthScale"
+              type="number"
+              min="0.5"
+              max="2"
+              step="0.05"
+              inputmode="decimal"
+            />
+          </label>
+
+          <label class="check-field">
+            <input id="piper-fallback" name="piperFallback" type="checkbox" />
+            <span>Piper 不可用时使用浏览器 TTS</span>
+          </label>
+
+          <div class="actions">
+            <button type="submit">保存配置</button>
+            <button id="test-tts-button" type="button" class="secondary">测试英语播报</button>
+            <button id="clear-button" type="button" class="secondary">清空</button>
+          </div>
+        </form>
+
+        <p id="status" class="status" aria-live="polite"></p>
+
+        <div class="notes">
+          <p>建议填法：</p>
+          <ul>
+            <li>`OPENAI_BASE_URL` 一般填到 `/v1`，例如 `https://api.openai.com/v1`</li>
+            <li>`OPENAI_MODEL` 填你想使用的模型名</li>
+            <li>Piper 默认地址是 `http://127.0.0.1:5000`</li>
+            <li>这个插件只做英译中，TTS 播放英语原文</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <script src="options.js" type="module"></script>
+  </body>
+</html>
